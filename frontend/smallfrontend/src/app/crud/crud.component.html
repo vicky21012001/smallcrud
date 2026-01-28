@@ -1,0 +1,57 @@
+<p>crud works!</p>
+<label >name</label>
+<input type="text" name="name" [(ngModel)]="NAME" ngModel >
+<label>age</label>
+<input type="text" name="age" [(ngModel)]="AGE" ngModel>
+<label>address</label>
+<input type="text" name="address" [(ngModel)]="ADDRESS" ngModel>
+<button (click)="fun()">click</button>
+
+
+
+
+
+
+<div class="container mt-3">
+    <h2>Category and Tasks</h2>
+
+    <div *ngIf="detail.length > 0; else noData">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>NAME</th>
+                    <th> AGE</th>
+                    <th>ADDRESS</th>
+                    <th>EDIT</th>
+                    <th>DELETE</th>
+                 
+
+                </tr>
+            </thead>
+            <tbody>
+
+          
+
+                    <tr *ngFor="let task of detail">
+                        <td>{{task.name}}</td>
+                        <td>{{ task.age }}</td>
+                        <td>{{ task.address }}</td>
+                        <td>
+
+                            <button class="btn btn-dark mt-5 m-2 " (click)="updateFunction(task._id)">update</button>
+                            <button class="btn btn-dark mt-5 m-2" (click)="deleteFunction(task._id)">
+                                Delete
+                            </button>
+
+                        </td>
+                    </tr>
+             
+            </tbody>
+        </table>
+    </div>
+
+    <ng-template #noData>
+        <p>No data available.</p>
+    </ng-template>
+</div>
+
